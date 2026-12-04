@@ -4,4 +4,7 @@ This module is to create a static front-end web. It creates the bucket, the clou
 
 ### Requirements
 
-Terraform >=0.12.30
+| Name | Version |
+|------|---------|
+| Terraform | >= 1.17.3 |
+| AWS provider (`hashicorp/aws`) | >= 6.0 |
