@@ -67,5 +67,41 @@ variable "http_version" {
 
 variable "price_class" {
   description = "String value to insert a Price Class to this distribution"
-  default = "PriceClass_100"  
+  default = "PriceClass_100"
+}
+
+variable "enable_logging" {
+  description = "Enable CloudFront access logging (v2) to an existing S3 bucket"
+  type        = bool
+  default     = false
+}
+
+variable "logging_destination_bucket_arn" {
+  description = "ARN of the S3 bucket that receives the logs. Required if enable_logging = true."
+  type        = string
+  default     = ""
+}
+
+variable "logging_output_format" {
+  description = "Output format for the delivered access logs (w3c, json, parquet, plain, raw)"
+  type        = string
+  default     = "w3c"
+}
+
+variable "logging_s3_suffix_path" {
+  description = "Suffix path after AWSLogs/<account-id>/CloudFront/, to separate sites sharing a bucket"
+  type        = string
+  default     = "/{DistributionId}"
+}
+
+variable "logging_record_fields" {
+  description = "Access log fields to deliver, in order. null = CloudFront defaults"
+  type        = list(string)
+  default     = null
+}
+
+variable "logging_hive_compatible_path" {
+  description = "Use Hive-compatible S3 paths (key=value) for the delivered logs"
+  type        = bool
+  default     = false
 }
